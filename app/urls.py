@@ -9,4 +9,5 @@ urlpatterns = [
     path('email/', views.email, name='email'),
     path('register/', views.register, name='register'),
       path('login/', views.user_login, name="login"),
+      path('users/', views.users_list, name='users_list'),
 ]

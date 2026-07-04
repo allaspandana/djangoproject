@@ -5,7 +5,7 @@ from django.shortcuts import render, redirect
 from .forms import StudentForm
 from django.contrib import messages
 from django.contrib.auth import authenticate, login
-
+import requests
 def home(request):
     return render(request, 'app/home.html')
 
@@ -76,3 +76,8 @@ def user_login(request):
 
     return render(request, "login.html")
 
+def users_list(request):
+    url = "https://jsonplaceholder.typicode.com/users"
+    response = requests.get(url)
+    users = response.json()  
+    return render(request, "app/users.html", {"users": users})
